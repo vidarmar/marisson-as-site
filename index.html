@@ -6,7 +6,7 @@
 <title>Marisson — Aero &amp; Digital</title>
 <link rel="icon" type="image/png" href="favicon.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
-<meta name="description" content="Independent aviation IT consulting: weight and balance, load sheet and DCS integration, EFB compliance, and development of training applications.">
+<meta name="description" content="Marisson AS: aviation consulting and everyday apps. Weight and balance, load sheet and DCS integration, EFB compliance, and iOS apps for training and everyday life.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
@@ -92,7 +92,7 @@
   h1 em{font-style:normal;color:var(--accent)}
   .lead{color:#b9c5d8;font-size:18px;max-width:540px}
   .hero-ctas{display:flex;flex-wrap:wrap;gap:14px;margin-top:34px}
-  .hero-meta{display:flex;flex-wrap:wrap;gap:28px;margin-top:44px;font-family:var(--mono);font-size:12px;color:var(--dim)}
+  .hero-meta{display:grid;grid-template-columns:repeat(2,max-content);gap:22px 48px;margin-top:44px;font-family:var(--mono);font-size:12px;color:var(--dim)}
   .hero-meta b{display:block;color:var(--text);font-size:20px;font-weight:500}
 
   .chart-card{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:18px 18px 12px;box-shadow:0 30px 60px -20px rgba(0,0,0,.6)}
@@ -168,6 +168,17 @@
   .contact .hero-ctas{justify-content:center}
   .email-big{font-family:var(--mono);font-size:clamp(18px,2.6vw,26px);color:var(--accent);display:inline-block;margin-top:30px;border-bottom:1px dashed var(--accent);padding-bottom:4px}
 
+  /* Language switcher + startup badge */
+  .lang{display:inline-flex;align-items:center;gap:2px}
+  .lang button{background:none;border:0;color:var(--dim);font:inherit;letter-spacing:inherit;cursor:pointer;padding:2px 5px;border-radius:4px}
+  .lang button:hover{color:var(--text)}
+  .lang button.on{color:var(--accent)}
+  .lang .sep{color:var(--line)}
+  .mobile-menu .lang{font-family:var(--mono);font-size:15px;padding:12px 0;border-bottom:1px solid var(--line-soft);width:100%}
+  .mobile-menu .lang button{padding:4px 8px}
+  .mobile-menu .lang button:first-child{padding-left:0}
+  .tb-new{display:inline-block;font-weight:600;color:#000;background:var(--accent);border-radius:3px;padding:1px 7px;margin-right:10px;letter-spacing:.08em;text-transform:uppercase;font-size:10.5px}
+
   footer{border-top:1px solid var(--line-soft);padding:32px 0;font-family:var(--mono);font-size:12px;color:var(--dim)}
   footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
 
@@ -210,12 +221,12 @@
 <div class="topbar">
   <div class="wrap">
     <div class="tb-left">
-      <span><span class="dot"></span>Available for new engagements</span>
+      <span><span class="tb-new" data-i18n="tb.new">New</span><span data-i18n="tb.avail">New company, a decade of experience. Available for new engagements</span></span>
       <a href="mailto:vidar@marisson.no">vidar@marisson.no</a>
     </div>
     <div class="tb-right">
-      <span>Kristiansand · Norway</span>
-      <span>EN · NO · IS</span>
+      <span data-i18n="tb.loc">Kristiansand · Norway</span>
+      <div class="lang" role="group" aria-label="Language"><button type="button" data-lang="en">EN</button><span class="sep">·</span><button type="button" data-lang="no">NO</button><span class="sep">·</span><button type="button" data-lang="is">IS</button></div>
     </div>
   </div>
 </div>
@@ -231,22 +242,23 @@
         </span>
       </a>
       <div class="links">
-        <a href="#services">Services</a>
-        <a href="#approach">Approach</a>
-        <a href="#apps">Apps</a>
-        <a href="#about">About</a>
+        <a href="#services" data-i18n="nav.services">Services</a>
+        <a href="#approach" data-i18n="nav.approach">Approach</a>
+        <a href="#apps" data-i18n="nav.apps">Apps</a>
+        <a href="#about" data-i18n="nav.about">About</a>
       </div>
       <div class="nav-right">
-        <a href="#contact" class="btn nav-cta">Get in touch →</a>
+        <a href="#contact" class="btn nav-cta" data-i18n="nav.cta">Get in touch →</a>
         <button class="menu-btn" aria-label="Open menu" aria-expanded="false"><span></span></button>
       </div>
     </nav>
     <div class="mobile-menu">
-      <a href="#services">Services</a>
-      <a href="#approach">Approach</a>
-      <a href="#apps">Apps</a>
-      <a href="#about">About</a>
-      <a href="#contact" class="btn">Get in touch →</a>
+      <div class="lang" role="group" aria-label="Language"><button type="button" data-lang="en">EN</button><span class="sep">·</span><button type="button" data-lang="no">NO</button><span class="sep">·</span><button type="button" data-lang="is">IS</button></div>
+      <a href="#services" data-i18n="nav.services">Services</a>
+      <a href="#approach" data-i18n="nav.approach">Approach</a>
+      <a href="#apps" data-i18n="nav.apps">Apps</a>
+      <a href="#about" data-i18n="nav.about">About</a>
+      <a href="#contact" class="btn" data-i18n="nav.cta">Get in touch →</a>
     </div>
   </div>
 </header>
@@ -268,17 +280,18 @@
     </svg>
     <div class="wrap hero-grid">
       <div class="hero-copy">
-        <span class="eyebrow">Weight &amp; Balance · Training Applications</span>
-        <h1>Getting the numbers right <em>before</em> the doors close.</h1>
-        <p class="lead">Independent consulting for airlines, ground handlers and airports on weight and balance, load sheet and departure control integration — plus purpose-built training applications that people actually use.</p>
+        <span class="eyebrow" data-i18n="hero.eyebrow">Weight &amp; Balance · iOS Apps</span>
+        <h1 data-i18n="hero.h1">Aviation consulting and <em>everyday apps.</em></h1>
+        <p class="lead" data-i18n="hero.lead">Getting the numbers right before the doors close: independent consulting for airlines, ground handlers and airports on weight and balance, load sheets and departure control integration. The same care goes into our iOS apps for training and everyday life.</p>
         <div class="hero-ctas">
-          <a href="#contact" class="btn">Discuss a project →</a>
-          <a href="#services" class="btn ghost">See services</a>
+          <a href="#contact" class="btn" data-i18n="hero.cta1">Discuss a project →</a>
+          <a href="#services" class="btn ghost" data-i18n="hero.cta2">See services</a>
         </div>
         <div class="hero-meta">
-          <div><b>~10 yrs</b>aviation IT delivery</div>
-          <div><b>DCS · W&amp;B · EFB</b>core specialisms</div>
-          <div><b>EN · NO · IS</b>working languages</div>
+          <div><b data-i18n="hero.m1b">~10 yrs</b><span data-i18n="hero.m1">aviation IT delivery</span></div>
+          <div><b>DCS · W&amp;B · EFB</b><span data-i18n="hero.m2">core specialisms</span></div>
+          <div><b>iOS</b><span data-i18n="hero.m4">training &amp; lifestyle apps</span></div>
+          <div><b>EN · NO · IS</b><span data-i18n="hero.m3">working languages</span></div>
         </div>
       </div>
     </div>
@@ -289,9 +302,9 @@
     <div class="wrap">
       <div class="svc-top">
       <div class="sec-head">
-        <span class="eyebrow">Services</span>
-        <h2>Two practices, one standard: precise, tested, documented.</h2>
-        <p>Whether it is a load sheet going to the flight deck or a training app on someone's phone, the work is built to be verified — not just delivered.</p>
+        <span class="eyebrow" data-i18n="svc.eyebrow">Services</span>
+        <h2 data-i18n="svc.h2">Two practices, one standard: precise, tested, documented.</h2>
+        <p data-i18n="svc.p">Whether it is a load sheet going to the flight deck or a training app on someone's phone, the work is built to be verified — not just delivered.</p>
       </div>
 <div class="chart-card" aria-label="Centre of gravity envelope chart, weight against index units">
         <div class="chart-head"><span>CG ENVELOPE · WEIGHT / INDEX</span><span class="live">WITHIN LIMITS</span></div>
@@ -376,30 +389,30 @@
       <div class="pillars">
         <article class="pillar">
           <span class="tag">01</span>
-          <span class="eyebrow">Weight &amp; Balance consultancy</span>
-          <h3>Load control that stands up to audit.</h3>
-          <p>Hands-on support for operators, handlers and airports implementing or improving weight and balance and departure control processes.</p>
+          <span class="eyebrow" data-i18n="p1.eyebrow">Weight &amp; Balance consultancy</span>
+          <h3 data-i18n="p1.h3">Load control that stands up to audit.</h3>
+          <p data-i18n="p1.p">Hands-on support for operators, handlers and airports implementing or improving weight and balance and departure control processes.</p>
           <ul>
-            <li>Project management — aviation IT</li>
-            <li>Aircraft weight and balance data, CG envelopes and trim calculations</li>
-            <li>EFB regulatory compliance and documentation</li>
-            <li>Operational engineering calculations and verification</li>
-            <li>UAT planning, test execution and acceptance reporting</li>
-            <li>Technical writing, specifications and bid support</li>
+            <li data-i18n="p1.li1">Project management — aviation IT</li>
+            <li data-i18n="p1.li2">Aircraft weight and balance data, CG envelopes and trim calculations</li>
+            <li data-i18n="p1.li3">EFB regulatory compliance and documentation</li>
+            <li data-i18n="p1.li4">Operational engineering calculations and verification</li>
+            <li data-i18n="p1.li5">UAT planning, test execution and acceptance reporting</li>
+            <li data-i18n="p1.li6">Technical writing, specifications and bid support</li>
           </ul>
         </article>
 
         <article class="pillar apps">
           <span class="tag">02</span>
-          <span class="eyebrow">Training &amp; lifestyle apps</span>
-          <h3>Apps that fit into everyday life.</h3>
-          <p>Design and development of iOS apps for training and wellbeing — from strength programmes like Jarl to lifestyle apps like Lumi, which helps people keep light and rhythm through the Nordic winter.</p>
+          <span class="eyebrow" data-i18n="p2.eyebrow">Training &amp; lifestyle apps</span>
+          <h3 data-i18n="p2.h3">Apps that fit into everyday life.</h3>
+          <p data-i18n="p2.p">Design and development of iOS apps for training and wellbeing — from strength programmes like Jarl to lifestyle apps like Lumi, which helps people keep light and rhythm through the Nordic winter.</p>
           <ul>
-            <li>iOS app design and development, from prototype to App Store</li>
-            <li>Lifestyle apps for everyday routines, such as daylight, sleep and reminders</li>
-            <li>Apple Health integration, progress tracking and subscriptions</li>
-            <li>Clear, accessible design for specific audiences</li>
-            <li>Rapid clickable prototypes to validate ideas early</li>
+            <li data-i18n="p2.li1">iOS app design and development, from prototype to App Store</li>
+            <li data-i18n="p2.li2">Lifestyle apps for everyday routines, such as daylight, sleep and reminders</li>
+            <li data-i18n="p2.li3">Apple Health integration, progress tracking and subscriptions</li>
+            <li data-i18n="p2.li4">Clear, accessible design for specific audiences</li>
+            <li data-i18n="p2.li5">Rapid clickable prototypes to validate ideas early</li>
           </ul>
         </article>
       </div>
@@ -410,14 +423,14 @@
   <section id="approach" class="alt">
     <div class="wrap">
       <div class="sec-head">
-        <span class="eyebrow">Approach</span>
-        <h2>From scoping to sign-off.</h2>
+        <span class="eyebrow" data-i18n="ap.eyebrow">Approach</span>
+        <h2 data-i18n="ap.h2">From scoping to sign-off.</h2>
       </div>
       <div class="steps">
-        <div class="step"><span class="num">01 / SCOPE</span><h4>Understand the operation</h4><p>Fleet, stations, systems and regulatory context mapped before anything is configured or built.</p></div>
-        <div class="step"><span class="num">02 / SPECIFY</span><h4>Write it down</h4><p>Clear requirements and data definitions that both the client and the vendor can sign against.</p></div>
-        <div class="step"><span class="num">03 / BUILD &amp; TEST</span><h4>Verify every number</h4><p>Calculations checked against reference data; structured UAT with traceable results.</p></div>
-        <div class="step"><span class="num">04 / HAND OVER</span><h4>Train and document</h4><p>Users trained, documentation delivered, and support through go-live.</p></div>
+        <div class="step"><span class="num" data-i18n="ap.s1n">01 / SCOPE</span><h4 data-i18n="ap.s1h">Understand the operation</h4><p data-i18n="ap.s1p">Fleet, stations, systems and regulatory context mapped before anything is configured or built.</p></div>
+        <div class="step"><span class="num" data-i18n="ap.s2n">02 / SPECIFY</span><h4 data-i18n="ap.s2h">Write it down</h4><p data-i18n="ap.s2p">Clear requirements and data definitions that both the client and the vendor can sign against.</p></div>
+        <div class="step"><span class="num" data-i18n="ap.s3n">03 / BUILD &amp; TEST</span><h4 data-i18n="ap.s3h">Verify every number</h4><p data-i18n="ap.s3p">Calculations checked against reference data; structured UAT with traceable results.</p></div>
+        <div class="step"><span class="num" data-i18n="ap.s4n">04 / HAND OVER</span><h4 data-i18n="ap.s4h">Train and document</h4><p data-i18n="ap.s4p">Users trained, documentation delivered, and support through go-live.</p></div>
       </div>
     </div>
   </section>
@@ -426,77 +439,77 @@
   <section id="apps">
     <div class="wrap">
       <div class="sec-head">
-        <span class="eyebrow" style="color:var(--accent-2)">Apps</span>
-        <h2>Selected application work.</h2>
-        <p>Examples of training, lifestyle and utility apps designed and built in-house.</p>
+        <span class="eyebrow" style="color:var(--accent-2)" data-i18n="apps.eyebrow">Apps</span>
+        <h2 data-i18n="apps.h2">Selected application work.</h2>
+        <p data-i18n="apps.p">Examples of training, lifestyle and utility apps designed and built in-house.</p>
       </div>
       <div class="apps-grid">
         <div class="app wide">
           <div class="icon" style="background:#2b2216"><svg viewBox="0 0 30 18" width="38" height="23" aria-hidden="true"><path d="M5 14a10 10 0 0 1 20 0z" fill="#F0A24E"/><path d="M1 14h28" stroke="#E7ECF4" stroke-width="2" stroke-linecap="round"/></svg></div>
           <h4>Lumi: Winter Light Routine</h4>
-          <div class="sub">iOS · In testing</div>
-          <p>Light and rhythm for the Nordic dark season. Lumi shows the sun’s path and daylight where you are — including polar night — finds your best walk window, and keeps your days steady with gentle reminders, a sleep journal, a light lamp timer and a quick mood and energy check-in.</p>
-          <div class="chips"><span class="chip">iPhone</span><span class="chip">Apple Health</span><span class="chip">NO · SV · DA · FI · EN</span><span class="chip dev">In testing</span></div>
+          <div class="sub" data-i18n="lumi.sub">iOS · In testing</div>
+          <p data-i18n="lumi.p">Light and rhythm for the Nordic dark season. Lumi shows the sun’s path and daylight where you are — including polar night — finds your best walk window, and keeps your days steady with gentle reminders, a sleep journal, a light lamp timer and a quick mood and energy check-in.</p>
+          <div class="chips"><span class="chip">iPhone</span><span class="chip">Apple Health</span><span class="chip">NO · SV · DA · FI · EN</span><span class="chip dev" data-i18n="chip.testing">In testing</span></div>
           <div class="app-links">
-            <a href="https://maravconsult.com/lumi/" target="_blank" rel="noopener">About Lumi</a>
-            <a href="https://maravconsult.com/lumi/support.html" target="_blank" rel="noopener">Support</a>
-            <a href="https://maravconsult.com/lumi/privacy.html" target="_blank" rel="noopener">Privacy Policy</a>
-            <a href="https://maravconsult.com/lumi/terms.html" target="_blank" rel="noopener">Terms of Use</a>
+            <a href="https://maravconsult.com/lumi/" target="_blank" rel="noopener" data-i18n="lumi.about">About Lumi</a>
+            <a href="https://maravconsult.com/lumi/support.html" target="_blank" rel="noopener" data-i18n="link.support">Support</a>
+            <a href="https://maravconsult.com/lumi/privacy.html" target="_blank" rel="noopener" data-i18n="link.privacy">Privacy Policy</a>
+            <a href="https://maravconsult.com/lumi/terms.html" target="_blank" rel="noopener" data-i18n="link.terms">Terms of Use</a>
           </div>
         </div>
         <div class="app">
           <div class="icon img"><img src="img/apps/jarl.png" alt="Jarl app icon" width="64" height="64"></div>
           <h4>Jarl: Strength after 50</h4>
-          <div class="sub">iOS · New release in App Store review</div>
-          <p>A calm, no-nonsense strength programme for men over 50 — full-body trainings that build and keep muscle, with plain explanations and recovery that respects your age.</p>
+          <div class="sub" data-i18n="jarl.sub">iOS · In App Store review</div>
+          <p data-i18n="jarl.p">A calm, no-nonsense strength programme for men over 50 — full-body trainings that build and keep muscle, with plain explanations and recovery that respects your age.</p>
           <ul class="feats">
-            <li>Full-body trainings of 20–60 minutes, 2–6 days a week</li>
-            <li>Moving demos for every exercise, with joint-friendly swaps for knees, shoulders and lower back</li>
-            <li>Apple Health: heart rate, resting pulse, HRV and VO₂ max, plus live pulse from a watch or chest strap</li>
-            <li>On-device AI coach; no accounts, ads or trackers — data stays on the iPhone</li>
+            <li data-i18n="jarl.f1">Full-body trainings of 20–60 minutes, 2–6 days a week</li>
+            <li data-i18n="jarl.f2">Moving demos for every exercise, with joint-friendly swaps for knees, shoulders and lower back</li>
+            <li data-i18n="jarl.f3">Apple Health: heart rate, resting pulse, HRV and VO₂ max, plus live pulse from a watch or chest strap</li>
+            <li data-i18n="feat.ai">On-device AI coach; no accounts, ads or trackers — data stays on the iPhone</li>
           </ul>
-          <div class="chips"><span class="chip">iOS</span><span class="chip">Apple Health</span><span class="chip">Subscription</span><span class="chip review">In App Store review</span></div>
+          <div class="chips"><span class="chip">iOS</span><span class="chip">Apple Health</span><span class="chip" data-i18n="chip.sub">Subscription</span><span class="chip review" data-i18n="chip.review">In App Store review</span></div>
           <div class="app-links">
-            <a href="https://vidarmar.github.io/garpur-jarl/" target="_blank" rel="noopener">About Jarl</a>
-            <a href="https://vidarmar.github.io/garpur-jarl/support.html" target="_blank" rel="noopener">Support</a>
-            <a href="https://vidarmar.github.io/garpur-jarl/privacy.html" target="_blank" rel="noopener">Privacy Policy</a>
-            <a href="https://vidarmar.github.io/garpur-jarl/terms.html" target="_blank" rel="noopener">Terms of Use</a>
+            <a href="https://vidarmar.github.io/garpur-jarl/" target="_blank" rel="noopener" data-i18n="jarl.about">About Jarl</a>
+            <a href="https://vidarmar.github.io/garpur-jarl/support.html" target="_blank" rel="noopener" data-i18n="link.support">Support</a>
+            <a href="https://vidarmar.github.io/garpur-jarl/privacy.html" target="_blank" rel="noopener" data-i18n="link.privacy">Privacy Policy</a>
+            <a href="https://vidarmar.github.io/garpur-jarl/terms.html" target="_blank" rel="noopener" data-i18n="link.terms">Terms of Use</a>
           </div>
         </div>
         <div class="app">
           <div class="icon img"><img src="img/apps/vitalher.png" alt="VitalHer app icon" width="64" height="64"></div>
           <h4>VitalHer: Strength training for menopause</h4>
-          <div class="sub">iOS · Sister app to Jarl</div>
-          <p>Strength training for women from 35 in perimenopause, menopause and after — whether new to weights or coming back after a break. A short check-in before each session adapts the workout to hot flushes, poor sleep, stress or low energy.</p>
+          <div class="sub" data-i18n="vh.sub">iOS · Sister app to Jarl</div>
+          <p data-i18n="vh.p">Strength training for women from 35 in perimenopause, menopause and after — whether new to weights or coming back after a break. A short check-in before each session adapts the workout to hot flushes, poor sleep, stress or low energy.</p>
           <ul class="feats">
-            <li>Full-body plans of 20–60 minutes, 2–6 days a week, at the gym or at home with dumbbells</li>
-            <li>Symptom diary with 4, 8 and 12-week trends and a PDF summary to share with your doctor</li>
-            <li>Apple Health: heart rate, HRV, VO₂ max and sleep, plus live pulse from a watch or chest strap</li>
-            <li>On-device AI coach; no accounts, ads or trackers — data stays on the iPhone</li>
+            <li data-i18n="vh.f1">Full-body plans of 20–60 minutes, 2–6 days a week, at the gym or at home with dumbbells</li>
+            <li data-i18n="vh.f2">Symptom diary with 4, 8 and 12-week trends and a PDF summary to share with your doctor</li>
+            <li data-i18n="vh.f3">Apple Health: heart rate, HRV, VO₂ max and sleep, plus live pulse from a watch or chest strap</li>
+            <li data-i18n="feat.ai">On-device AI coach; no accounts, ads or trackers — data stays on the iPhone</li>
           </ul>
-          <div class="chips"><span class="chip">iOS</span><span class="chip">Apple Health</span><span class="chip">Subscription</span><span class="chip review">In App Store review</span></div>
+          <div class="chips"><span class="chip">iOS</span><span class="chip">Apple Health</span><span class="chip" data-i18n="chip.sub">Subscription</span><span class="chip review" data-i18n="chip.review">In App Store review</span></div>
           <div class="app-links">
-            <a href="https://vidarmar.github.io/vitalher/" target="_blank" rel="noopener">About VitalHer</a>
-            <a href="https://vidarmar.github.io/vitalher/support.html" target="_blank" rel="noopener">Support</a>
-            <a href="https://vidarmar.github.io/vitalher/privacy.html" target="_blank" rel="noopener">Privacy Policy</a>
-            <a href="https://vidarmar.github.io/vitalher/terms.html" target="_blank" rel="noopener">Terms of Use</a>
+            <a href="https://vidarmar.github.io/vitalher/" target="_blank" rel="noopener" data-i18n="vh.about">About VitalHer</a>
+            <a href="https://vidarmar.github.io/vitalher/support.html" target="_blank" rel="noopener" data-i18n="link.support">Support</a>
+            <a href="https://vidarmar.github.io/vitalher/privacy.html" target="_blank" rel="noopener" data-i18n="link.privacy">Privacy Policy</a>
+            <a href="https://vidarmar.github.io/vitalher/terms.html" target="_blank" rel="noopener" data-i18n="link.terms">Terms of Use</a>
           </div>
         </div>
         <div class="app">
           <div class="icon" style="background:#14303a;color:#5fb4d9">L</div>
-          <h4>Online load control training</h4>
-          <div class="sub">Web · In development</div>
-          <p>Self-paced online user training for load sheet software, in development to replace instructor-led slide sessions with interactive, assessable modules.</p>
-          <div class="chips"><span class="chip">Web</span><span class="chip">E-learning</span><span class="chip dev">In development</span></div>
+          <h4 data-i18n="tr.h4">Online load control training</h4>
+          <div class="sub" data-i18n="tr.sub">Web · In development</div>
+          <p data-i18n="tr.p">Self-paced online user training for load sheet software, in development to replace instructor-led slide sessions with interactive, assessable modules.</p>
+          <div class="chips"><span class="chip" data-i18n="chip.web">Web</span><span class="chip" data-i18n="chip.elearn">E-learning</span><span class="chip dev" data-i18n="chip.dev">In development</span></div>
         </div>
         <div class="app">
           <div class="icon" style="background:#33261a;color:#e0a066">S</div>
-          <h4>Spanish → English PDF translator</h4>
-          <div class="sub">Web · Delivered</div>
-          <p>Upload Spanish PDFs and get English translations side by side with the original text — searchable and exportable, running in the browser.</p>
-          <div class="chips"><span class="chip">Web</span><span class="chip">Translation</span><span class="chip">Delivered</span></div>
+          <h4 data-i18n="pdf.h4">Spanish → English PDF translator</h4>
+          <div class="sub" data-i18n="pdf.sub">Web · Delivered</div>
+          <p data-i18n="pdf.p">Upload Spanish PDFs and get English translations side by side with the original text — searchable and exportable, running in the browser.</p>
+          <div class="chips"><span class="chip" data-i18n="chip.web">Web</span><span class="chip" data-i18n="chip.transl">Translation</span><span class="chip" data-i18n="chip.deliv">Delivered</span></div>
           <div class="app-links">
-            <a href="https://spanish-pdf-translator-vmbokey1-jd83vw5ia.vercel.app/" target="_blank" rel="noopener">Open app</a>
+            <a href="https://spanish-pdf-translator-vmbokey1-jd83vw5ia.vercel.app/" target="_blank" rel="noopener" data-i18n="pdf.open">Open app</a>
           </div>
         </div>
       </div>
@@ -507,18 +520,18 @@
   <section id="about" class="alt">
     <div class="wrap about">
       <div>
-        <span class="eyebrow">About</span>
+        <span class="eyebrow" data-i18n="ab.eyebrow">About</span>
         <h2>Vidar Thor Marisson</h2>
       </div>
       <div>
-        <p>Marisson AS is an independent company based in Kristiansand, Norway. It brings around a decade of experience in aviation IT project delivery, user acceptance testing and technical writing to operators, handlers and airports.</p>
-        <p>The work sits where operations meet software: departure control, weight and balance, load sheets and EFB compliance — and increasingly, the training tools that help people use those systems well.</p>
+        <p data-i18n="ab.p1">Marisson AS is a newly established, independent company based in Kristiansand, Norway. It brings around a decade of experience in aviation IT project delivery, user acceptance testing and technical writing to operators, handlers and airports, and builds its own iOS apps alongside.</p>
+        <p data-i18n="ab.p2">The work sits where operations meet software: departure control, weight and balance, load sheets and EFB compliance — and increasingly, the training tools that help people use those systems well.</p>
         <dl class="facts" style="margin-top:28px">
-          <div class="fact"><dt>Company</dt><dd>Marisson AS · registration pending</dd></div>
-          <div class="fact"><dt>Based in</dt><dd>Kristiansand, Norway</dd></div>
-          <div class="fact"><dt>Languages</dt><dd>English · Norwegian · Icelandic</dd></div>
-          <div class="fact"><dt>Specialisms</dt><dd>DCS · Weight &amp; balance · Load sheets · EFB · UAT</dd></div>
-          <div class="fact"><dt>Engagements</dt><dd>Project-based or ongoing advisory, on-site or remote</dd></div>
+          <div class="fact"><dt data-i18n="ab.d1">Company</dt><dd data-i18n="ab.v1">Marisson AS · newly established</dd></div>
+          <div class="fact"><dt data-i18n="ab.d2">Based in</dt><dd data-i18n="ab.v2">Kristiansand, Norway</dd></div>
+          <div class="fact"><dt data-i18n="ab.d3">Languages</dt><dd data-i18n="ab.v3">English · Norwegian · Icelandic</dd></div>
+          <div class="fact"><dt data-i18n="ab.d4">Specialisms</dt><dd data-i18n="ab.v4">DCS · Weight &amp; balance · Load sheets · EFB · UAT · iOS apps</dd></div>
+          <div class="fact"><dt data-i18n="ab.d5">Engagements</dt><dd data-i18n="ab.v5">Project-based or ongoing advisory, on-site or remote</dd></div>
         </dl>
       </div>
     </div>
@@ -527,12 +540,12 @@
   <!-- CONTACT -->
   <section id="contact" class="contact">
     <div class="wrap">
-      <span class="eyebrow">Contact</span>
-      <h2>Have an aviation load control or general app project in mind?</h2>
-      <p>Send a short description of your operation and what you need. You'll get a reply within two working days.</p>
+      <span class="eyebrow" data-i18n="ct.eyebrow">Contact</span>
+      <h2 data-i18n="ct.h2">Got a load control challenge or an app idea?</h2>
+      <p data-i18n="ct.p">Send a short description of your operation or idea and what you need. You'll get a reply within two working days.</p>
       <a class="email-big" href="mailto:vidar@marisson.no">vidar@marisson.no</a>
       <div class="hero-ctas">
-        <a href="mailto:vidar@marisson.no?subject=Project%20enquiry" class="btn">Start a conversation →</a>
+        <a href="mailto:vidar@marisson.no?subject=Project%20enquiry" class="btn" data-i18n="ct.cta">Start a conversation →</a>
       </div>
     </div>
   </section>
@@ -540,8 +553,8 @@
 
 <footer>
   <div class="wrap">
-    <span>© <span id="yr">2026</span> Marisson AS · Org. nr. XXX XXX XXX MVA</span>
-    <span>Maristien 7B, 4638 Kristiansand, Norway</span>
+    <span>© <span id="yr">2026</span> Marisson AS<!-- Add when registered: · Org. nr. 000 000 000 (add MVA only once VAT-registered) --></span>
+    <span data-i18n="ft.addr">Maristien 7B, 4638 Kristiansand, Norway</span>
   </div>
 </footer>
 
@@ -571,6 +584,185 @@
     ret.style.left=(ox+NX*sc)+'px'; ret.style.top=(oy+NY*sc)+'px'; ret.style.width=(RD*sc)+'px';
   }
   placeReticle(); window.addEventListener('resize',placeReticle);
+
+  // ---- Language switcher (EN / NO / IS) ----
+  const I18N = {
+    no: {
+      "tb.new":"Nyhet",
+      "tb.avail":"Nytt selskap, ti års erfaring. Ledig for nye oppdrag",
+      "tb.loc":"Kristiansand · Norge",
+      "nav.services":"Tjenester","nav.approach":"Arbeidsmetode","nav.apps":"Apper","nav.about":"Om oss","nav.cta":"Ta kontakt →",
+      "hero.eyebrow":"Vekt og balanse · iOS-apper",
+      "hero.h1":"Luftfartsrådgivning og <em>hverdagsapper.</em>",
+      "hero.lead":"Riktige tall før dørene lukkes: uavhengig rådgivning for flyselskaper, handlingselskaper og lufthavner innen vekt og balanse, load sheets og integrasjon mot avgangskontrollsystemer. Den samme omhuen legger vi i våre iOS-apper for trening og hverdagsliv.",
+      "hero.cta1":"Snakk om et prosjekt →","hero.cta2":"Se tjenester",
+      "hero.m1b":"~10 år","hero.m1":"leveranser innen luftfarts-IT","hero.m2":"kjerneområder","hero.m4":"trenings- og livsstilsapper","hero.m3":"arbeidsspråk",
+      "svc.eyebrow":"Tjenester",
+      "svc.h2":"To fagområder, én standard: presist, testet, dokumentert.",
+      "svc.p":"Enten det er en load sheet på vei til cockpit eller en treningsapp på noens telefon, er arbeidet laget for å kunne etterprøves – ikke bare leveres.",
+      "p1.eyebrow":"Rådgivning innen vekt og balanse",
+      "p1.h3":"Lastkontroll som tåler revisjon.",
+      "p1.p":"Praktisk støtte til operatører, handlingselskaper og lufthavner som innfører eller forbedrer prosesser for vekt og balanse og avgangskontroll.",
+      "p1.li1":"Prosjektledelse – luftfarts-IT",
+      "p1.li2":"Vekt- og balansedata for fly, CG-envelope og trimberegninger",
+      "p1.li3":"Regulatorisk samsvar og dokumentasjon for EFB",
+      "p1.li4":"Operative ingeniørberegninger og verifikasjon",
+      "p1.li5":"UAT-planlegging, testgjennomføring og akseptrapportering",
+      "p1.li6":"Teknisk skriving, spesifikasjoner og tilbudsstøtte",
+      "p2.eyebrow":"Trenings- og livsstilsapper",
+      "p2.h3":"Apper som passer inn i hverdagen.",
+      "p2.p":"Design og utvikling av iOS-apper for trening og velvære – fra styrkeprogrammer som Jarl til livsstilsapper som Lumi, som hjelper folk å holde på lys og rytme gjennom den nordiske vinteren.",
+      "p2.li1":"Design og utvikling av iOS-apper, fra prototype til App Store",
+      "p2.li2":"Livsstilsapper for hverdagsrutiner, som dagslys, søvn og påminnelser",
+      "p2.li3":"Integrasjon med Apple Health, fremdriftssporing og abonnement",
+      "p2.li4":"Tydelig, tilgjengelig design for bestemte målgrupper",
+      "p2.li5":"Raske klikkbare prototyper for å teste ideer tidlig",
+      "ap.eyebrow":"Arbeidsmetode","ap.h2":"Fra kartlegging til godkjenning.",
+      "ap.s1n":"01 / KARTLEGG","ap.s1h":"Forstå driften","ap.s1p":"Flåte, stasjoner, systemer og regelverk kartlegges før noe konfigureres eller bygges.",
+      "ap.s2n":"02 / SPESIFISER","ap.s2h":"Skriv det ned","ap.s2p":"Tydelige krav og datadefinisjoner som både kunde og leverandør kan signere på.",
+      "ap.s3n":"03 / BYGG OG TEST","ap.s3h":"Verifiser hvert tall","ap.s3p":"Beregninger kontrolleres mot referansedata; strukturert UAT med sporbare resultater.",
+      "ap.s4n":"04 / OVERLEVER","ap.s4h":"Lær opp og dokumenter","ap.s4p":"Brukere læres opp, dokumentasjon leveres, og støtte gjennom oppstart.",
+      "apps.eyebrow":"Apper","apps.h2":"Utvalgte apper og løsninger.",
+      "apps.p":"Eksempler på trenings-, livsstils- og nytteapper designet og utviklet internt.",
+      "lumi.sub":"iOS · Under testing",
+      "lumi.p":"Lys og rytme for den nordiske mørketiden. Lumi viser solbanen og dagslyset der du er – også i polarnatten – finner det beste tidspunktet for en tur ute, og holder dagene stabile med milde påminnelser, søvndagbok, timer for lysterapilampe og en rask sjekk av humør og energi.",
+      "lumi.about":"Om Lumi",
+      "jarl.sub":"iOS · Under vurdering i App Store",
+      "jarl.p":"Et rolig og nøkternt styrkeprogram for menn over 50 – helkroppsøkter som bygger og bevarer muskler, med enkle forklaringer og restitusjon som tar hensyn til alderen.",
+      "jarl.f1":"Helkroppsøkter på 20–60 minutter, 2–6 dager i uken",
+      "jarl.f2":"Videodemo av hver øvelse, med skånsomme alternativer for knær, skuldre og korsrygg",
+      "jarl.f3":"Apple Health: puls, hvilepuls, HRV og VO₂ maks, pluss sanntidspuls fra klokke eller pulsbelte",
+      "jarl.about":"Om Jarl",
+      "feat.ai":"AI-coach på enheten; ingen kontoer, reklame eller sporing – dataene blir på iPhonen",
+      "vh.sub":"iOS · Søsterapp til Jarl",
+      "vh.p":"Styrketrening for kvinner fra 35 år i perimenopause, overgangsalder og etterpå – enten du er ny med vekter eller kommer tilbake etter en pause. En kort sjekk før hver økt tilpasser treningen til hetetokter, dårlig søvn, stress eller lite energi.",
+      "vh.f1":"Helkroppsprogrammer på 20–60 minutter, 2–6 dager i uken, på treningssenter eller hjemme med manualer",
+      "vh.f2":"Symptomdagbok med trender over 4, 8 og 12 uker og en PDF-oppsummering du kan dele med legen",
+      "vh.f3":"Apple Health: puls, HRV, VO₂ maks og søvn, pluss sanntidspuls fra klokke eller pulsbelte",
+      "vh.about":"Om VitalHer",
+      "chip.testing":"Under testing","chip.sub":"Abonnement","chip.review":"Under vurdering i App Store","chip.web":"Web",
+      "chip.elearn":"E-læring","chip.dev":"Under utvikling","chip.transl":"Oversettelse","chip.deliv":"Levert",
+      "link.support":"Brukerstøtte","link.privacy":"Personvern","link.terms":"Bruksvilkår",
+      "tr.h4":"Nettbasert opplæring i lastkontroll","tr.sub":"Web · Under utvikling",
+      "tr.p":"Selvstyrt nettbasert brukeropplæring for load sheet-programvare, under utvikling for å erstatte instruktørledede lysbildeøkter med interaktive moduler med vurdering.",
+      "pdf.h4":"PDF-oversetter spansk → engelsk","pdf.sub":"Web · Levert",
+      "pdf.p":"Last opp spanske PDF-er og få engelsk oversettelse side om side med originalteksten – søkbart og eksporterbart, rett i nettleseren.",
+      "pdf.open":"Åpne appen",
+      "ab.eyebrow":"Om oss",
+      "ab.p1":"Marisson AS er et nyetablert, uavhengig selskap i Kristiansand. Selskapet bygger på rundt ti års erfaring med prosjektleveranser innen luftfarts-IT, brukerakseptansetesting og teknisk skriving for operatører, handlingselskaper og lufthavner, og utvikler i tillegg egne iOS-apper.",
+      "ab.p2":"Arbeidet ligger der drift møter programvare: avgangskontroll, vekt og balanse, load sheets og EFB-samsvar – og i økende grad opplæringsverktøyene som hjelper folk å bruke disse systemene godt.",
+      "ab.d1":"Selskap","ab.v1":"Marisson AS · nyetablert",
+      "ab.d2":"Sted","ab.v2":"Kristiansand, Norge",
+      "ab.d3":"Språk","ab.v3":"Engelsk · norsk · islandsk",
+      "ab.d4":"Fagområder","ab.v4":"DCS · Vekt og balanse · Load sheets · EFB · UAT · iOS-apper",
+      "ab.d5":"Oppdrag","ab.v5":"Prosjektbasert eller løpende rådgivning, på stedet eller fjernt",
+      "ct.eyebrow":"Kontakt",
+      "ct.h2":"Har du en utfordring innen lastkontroll eller en appidé?",
+      "ct.p":"Send en kort beskrivelse av driften eller ideen din og hva du trenger. Du får svar innen to virkedager.",
+      "ct.cta":"Start en samtale →",
+      "ft.addr":"Maristien 7B, 4638 Kristiansand, Norge"
+    },
+    is: {
+      "tb.new":"Nýtt",
+      "tb.avail":"Nýtt fyrirtæki, áratugs reynsla. Tek að mér ný verkefni",
+      "tb.loc":"Kristiansand · Noregur",
+      "nav.services":"Þjónusta","nav.approach":"Vinnulag","nav.apps":"Öpp","nav.about":"Um okkur","nav.cta":"Hafðu samband →",
+      "hero.eyebrow":"Þyngd og jafnvægi · iOS-öpp",
+      "hero.h1":"Flugráðgjöf og <em>öpp fyrir daglegt líf.</em>",
+      "hero.lead":"Réttar tölur áður en dyrunum er lokað: óháð ráðgjöf fyrir flugfélög, afgreiðsluaðila og flugvelli um þyngd og jafnvægi, hleðsluskrár og samþættingu við brottfararkerfi. Sama vandvirkni fer í iOS-öppin okkar fyrir þjálfun og daglegt líf.",
+      "hero.cta1":"Ræðum verkefnið →","hero.cta2":"Skoða þjónustu",
+      "hero.m1b":"~10 ár","hero.m1":"í upplýsingatækni í flugi","hero.m2":"sérsvið","hero.m4":"æfinga- og lífsstílsöpp","hero.m3":"vinnutungumál",
+      "svc.eyebrow":"Þjónusta",
+      "svc.h2":"Tvö svið, einn staðall: nákvæmt, prófað, skjalfest.",
+      "svc.p":"Hvort sem um er að ræða hleðsluskrá á leið í flugstjórnarklefann eða æfingaapp í síma, er verkið unnið þannig að hægt sé að sannreyna það – ekki bara afhenda það.",
+      "p1.eyebrow":"Ráðgjöf um þyngd og jafnvægi",
+      "p1.h3":"Hleðslustjórnun sem stenst úttekt.",
+      "p1.p":"Hagnýtur stuðningur við flugrekendur, afgreiðsluaðila og flugvelli sem innleiða eða bæta ferla fyrir þyngd og jafnvægi og brottfararstjórnun.",
+      "p1.li1":"Verkefnastjórnun – upplýsingatækni í flugi",
+      "p1.li2":"Þyngdar- og jafnvægisgögn flugvéla, CG-mörk og trim-útreikningar",
+      "p1.li3":"Regluvarsla og skjölun fyrir EFB",
+      "p1.li4":"Rekstrartæknilegir útreikningar og sannprófun",
+      "p1.li5":"Skipulag UAT, framkvæmd prófana og samþykktarskýrslur",
+      "p1.li6":"Tækniskrif, kröfulýsingar og tilboðsstuðningur",
+      "p2.eyebrow":"Æfinga- og lífsstílsöpp",
+      "p2.h3":"Öpp sem passa inn í daglegt líf.",
+      "p2.p":"Hönnun og þróun iOS-appa fyrir þjálfun og vellíðan – allt frá styrktarþjálfun eins og Jarl til lífsstílsappa eins og Lumi, sem hjálpar fólki að halda í birtu og takt í gegnum norræna veturinn.",
+      "p2.li1":"Hönnun og þróun iOS-appa, frá frumgerð til App Store",
+      "p2.li2":"Lífsstílsöpp fyrir daglegar venjur, svo sem dagsbirtu, svefn og áminningar",
+      "p2.li3":"Samþætting við Apple Health, framvindumælingar og áskriftir",
+      "p2.li4":"Skýr og aðgengileg hönnun fyrir tiltekna markhópa",
+      "p2.li5":"Fljótlegar smellanlegar frumgerðir til að prófa hugmyndir snemma",
+      "ap.eyebrow":"Vinnulag","ap.h2":"Frá greiningu til samþykktar.",
+      "ap.s1n":"01 / GREINA","ap.s1h":"Skilja reksturinn","ap.s1p":"Floti, stöðvar, kerfi og regluumhverfi kortlögð áður en nokkuð er stillt eða smíðað.",
+      "ap.s2n":"02 / SKILGREINA","ap.s2h":"Skrá það niður","ap.s2p":"Skýrar kröfur og gagnaskilgreiningar sem bæði viðskiptavinur og birgir geta skrifað undir.",
+      "ap.s3n":"03 / SMÍÐA OG PRÓFA","ap.s3h":"Sannreyna hverja tölu","ap.s3p":"Útreikningar bornir saman við viðmiðunargögn; skipulögð UAT með rekjanlegum niðurstöðum.",
+      "ap.s4n":"04 / AFHENDA","ap.s4h":"Þjálfa og skjalfesta","ap.s4p":"Notendur þjálfaðir, skjölun afhent og stuðningur fram yfir gangsetningu.",
+      "apps.eyebrow":"Öpp","apps.h2":"Valin öpp og lausnir.",
+      "apps.p":"Dæmi um æfinga-, lífsstíls- og nytjaöpp sem eru hönnuð og smíðuð innanhúss.",
+      "lumi.sub":"iOS · Í prófun",
+      "lumi.p":"Birta og taktur í norræna skammdeginu. Lumi sýnir sólarganginn og dagsbirtuna þar sem þú ert – líka í heimskautanóttinni – finnur besta tímann fyrir göngutúr og heldur dögunum stöðugum með mildum áminningum, svefndagbók, tímastilli fyrir dagsbirtulampa og stuttu mati á skapi og orku.",
+      "lumi.about":"Um Lumi",
+      "jarl.sub":"iOS · Í yfirferð hjá App Store",
+      "jarl.p":"Rólegt og hreinskiptið styrktarprógramm fyrir karla yfir fimmtugt – heildaræfingar sem byggja upp og viðhalda vöðvum, með einföldum útskýringum og endurheimt sem tekur mið af aldri.",
+      "jarl.f1":"Heildaræfingar í 20–60 mínútur, 2–6 daga í viku",
+      "jarl.f2":"Hreyfimyndir af hverri æfingu, með liðvænum valkostum fyrir hné, axlir og mjóbak",
+      "jarl.f3":"Apple Health: hjartsláttur, hvíldarpúls, HRV og VO₂ max, auk púls í rauntíma frá úri eða púlsbelti",
+      "jarl.about":"Um Jarl",
+      "feat.ai":"Gervigreindarþjálfari í tækinu; engir aðgangar, auglýsingar eða rakning – gögnin eru áfram á iPhone",
+      "vh.sub":"iOS · Systurapp Jarls",
+      "vh.p":"Styrktarþjálfun fyrir konur frá 35 ára aldri á breytingaskeiði, við tíðahvörf og eftir þau – hvort sem þú ert byrjandi í lóðum eða að snúa aftur eftir hlé. Stutt mat fyrir hverja æfingu aðlagar hana að hitakófum, lélegum svefni, streitu eða lítilli orku.",
+      "vh.f1":"Heildaráætlanir í 20–60 mínútur, 2–6 daga í viku, í ræktinni eða heima með handlóðum",
+      "vh.f2":"Einkennadagbók með þróun yfir 4, 8 og 12 vikur og PDF-samantekt til að deila með lækninum",
+      "vh.f3":"Apple Health: hjartsláttur, HRV, VO₂ max og svefn, auk púls í rauntíma frá úri eða púlsbelti",
+      "vh.about":"Um VitalHer",
+      "chip.testing":"Í prófun","chip.sub":"Áskrift","chip.review":"Í yfirferð hjá App Store","chip.web":"Vefur",
+      "chip.elearn":"Rafrænt nám","chip.dev":"Í þróun","chip.transl":"Þýðing","chip.deliv":"Afhent",
+      "link.support":"Aðstoð","link.privacy":"Persónuvernd","link.terms":"Notkunarskilmálar",
+      "tr.h4":"Netnámskeið í hleðslustjórnun","tr.sub":"Vefur · Í þróun",
+      "tr.p":"Sjálfstýrð netþjálfun fyrir hugbúnað fyrir hleðsluskrár, í þróun til að leysa af hólmi kennslu með glærum með gagnvirkum einingum og námsmati.",
+      "pdf.h4":"PDF-þýðandi: spænska → enska","pdf.sub":"Vefur · Afhent",
+      "pdf.p":"Hladdu upp spænskum PDF-skjölum og fáðu enska þýðingu við hlið frumtextans – leitarhæft og hægt að flytja út, beint í vafranum.",
+      "pdf.open":"Opna appið",
+      "ab.eyebrow":"Um okkur",
+      "ab.p1":"Marisson AS er nýstofnað, óháð fyrirtæki með aðsetur í Kristiansand í Noregi. Það byggir á um áratugs reynslu af verkefnum í upplýsingatækni í flugi, notendaprófunum og tækniskrifum fyrir flugrekendur, afgreiðsluaðila og flugvelli, og þróar auk þess eigin iOS-öpp.",
+      "ab.p2":"Verkið liggur þar sem rekstur mætir hugbúnaði: brottfararstjórnun, þyngd og jafnvægi, hleðsluskrár og EFB-regluvarsla – og í auknum mæli þjálfunartólin sem hjálpa fólki að nota þessi kerfi vel.",
+      "ab.d1":"Fyrirtæki","ab.v1":"Marisson AS · nýstofnað",
+      "ab.d2":"Aðsetur","ab.v2":"Kristiansand, Noregi",
+      "ab.d3":"Tungumál","ab.v3":"Enska · norska · íslenska",
+      "ab.d4":"Sérsvið","ab.v4":"DCS · Þyngd og jafnvægi · Hleðsluskrár · EFB · UAT · iOS-öpp",
+      "ab.d5":"Verkefni","ab.v5":"Verkefnabundin eða viðvarandi ráðgjöf, á staðnum eða í fjarvinnu",
+      "ct.eyebrow":"Samband",
+      "ct.h2":"Ertu með verkefni í hleðslustjórnun eða hugmynd að appi?",
+      "ct.p":"Sendu stutta lýsingu á rekstrinum eða hugmyndinni og því sem þú þarft. Þú færð svar innan tveggja virkra daga.",
+      "ct.cta":"Hefja samtal →",
+      "ft.addr":"Maristien 7B, 4638 Kristiansand, Noregi"
+    }
+  };
+  const i18nNodes = [...document.querySelectorAll('[data-i18n]')];
+  i18nNodes.forEach(n => { n.dataset.en = n.innerHTML; });
+  function setLang(l){
+    if (l !== 'en' && !I18N[l]) l = 'en';
+    i18nNodes.forEach(n => {
+      const t = l === 'en' ? null : I18N[l][n.dataset.i18n];
+      n.innerHTML = t != null ? t : n.dataset.en;
+    });
+    document.documentElement.lang = l === 'no' ? 'nb' : l;
+    document.querySelectorAll('.lang button').forEach(b => {
+      const on = b.dataset.lang === l;
+      b.classList.toggle('on', on); b.setAttribute('aria-pressed', on);
+    });
+    try { localStorage.setItem('lang', l); } catch(e) {}
+  }
+  document.querySelectorAll('.lang button').forEach(b => b.addEventListener('click', () => setLang(b.dataset.lang)));
+  (function initLang(){
+    let l = new URLSearchParams(location.search).get('lang');
+    if (!l) { try { l = localStorage.getItem('lang'); } catch(e) {} }
+    if (!l) {
+      const nav = (navigator.languages || [navigator.language || 'en']).map(x => x.toLowerCase());
+      l = nav.find(x => /^(nb|nn|no)\b/.test(x)) ? 'no' : nav.find(x => /^is\b/.test(x)) ? 'is' : 'en';
+    }
+    setLang(l);
+  })();
 </script>
 </body>
 </html>
