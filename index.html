@@ -121,6 +121,11 @@
   .pillar li::before{content:"→";font-family:var(--mono);color:var(--accent);flex-shrink:0}
   .pillar.apps li::before{color:var(--accent-2)}
   .pillar.apps .eyebrow{color:var(--accent-2)}
+  .pillar.web{grid-column:1/-1}
+  .pillar.web ul{display:grid;grid-template-columns:1fr 1fr;column-gap:36px}
+  .pillar.web .eyebrow,.pillar.web li::before{color:var(--ok)}
+  .chip.launch{border:1px solid rgba(111,207,151,.45);color:var(--ok);background:rgba(111,207,151,.08);display:inline-flex;align-items:center;gap:6px}
+  .chip.launch::before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor}
 
   .alt{background:var(--bg-2);border-top:1px solid var(--line-soft);border-bottom:1px solid var(--line-soft)}
   .steps{display:grid;grid-template-columns:repeat(4,1fr);gap:0;border:1px solid var(--line);border-radius:10px;overflow:hidden}
@@ -190,6 +195,7 @@
     .step:nth-child(2){border-right:0}
     .step:nth-child(-n+2){border-bottom:1px solid var(--line)}
     .apps-grid{grid-template-columns:1fr}
+    .pillar.web ul{grid-template-columns:1fr}
     .links,.nav-cta{display:none}
     .menu-btn{display:inline-flex}
     .topbar .tb-right{display:none}
@@ -280,7 +286,7 @@
     </svg>
     <div class="wrap hero-grid">
       <div class="hero-copy">
-        <span class="eyebrow" data-i18n="hero.eyebrow">Weight &amp; Balance · iOS Apps</span>
+        <span class="eyebrow" data-i18n="hero.eyebrow">Weight &amp; Balance · iOS Apps · Web</span>
         <h1 data-i18n="hero.h1">Aviation consulting and <em>everyday apps.</em></h1>
         <p class="lead" data-i18n="hero.lead">Getting the numbers right before the doors close: independent consulting for airlines, ground handlers and airports on weight and balance, load sheets and departure control integration. The same care goes into our iOS apps for training and everyday life.</p>
         <div class="hero-ctas">
@@ -303,7 +309,7 @@
       <div class="svc-top">
       <div class="sec-head">
         <span class="eyebrow" data-i18n="svc.eyebrow">Services</span>
-        <h2 data-i18n="svc.h2">Two practices, one standard: precise, tested, documented.</h2>
+        <h2 data-i18n="svc.h2">Three practices, one standard: precise, tested, documented.</h2>
         <p data-i18n="svc.p">Whether it is a load sheet going to the flight deck or a training app on someone's phone, the work is built to be verified — not just delivered.</p>
       </div>
 <div class="chart-card" aria-label="Centre of gravity envelope chart, weight against index units">
@@ -415,6 +421,20 @@
             <li data-i18n="p2.li5">Rapid clickable prototypes to validate ideas early</li>
           </ul>
         </article>
+
+        <article class="pillar web">
+          <span class="tag">03</span>
+          <span class="eyebrow" data-i18n="p3.eyebrow">Web design &amp; WordPress</span>
+          <h3 data-i18n="p3.h3">Websites that stay current.</h3>
+          <p data-i18n="p3.p">Design, build and ongoing maintenance of company websites, including maintaining the Flyware website in WordPress.</p>
+          <ul>
+            <li data-i18n="p3.li1">WordPress maintenance: content, pages and product updates</li>
+            <li data-i18n="p3.li2">Fast, lightweight sites on GitHub Pages, like this one</li>
+            <li data-i18n="p3.li3">Domains, DNS and hosting setup</li>
+            <li data-i18n="p3.li4">Multilingual sites (English, Norwegian, Icelandic)</li>
+            <li data-i18n="p3.li5">Product, support and privacy pages for apps</li>
+          </ul>
+        </article>
       </div>
     </div>
   </section>
@@ -439,9 +459,9 @@
   <section id="apps">
     <div class="wrap">
       <div class="sec-head">
-        <span class="eyebrow" style="color:var(--accent-2)" data-i18n="apps.eyebrow">Apps</span>
-        <h2 data-i18n="apps.h2">Selected application work.</h2>
-        <p data-i18n="apps.p">Examples of training, lifestyle and utility apps designed and built in-house.</p>
+        <span class="eyebrow" style="color:var(--accent-2)" data-i18n="apps.eyebrow">Apps &amp; web</span>
+        <h2 data-i18n="apps.h2">Selected work.</h2>
+        <p data-i18n="apps.p">Training, lifestyle and utility apps built in-house, plus websites designed and maintained.</p>
       </div>
       <div class="apps-grid">
         <div class="app wide">
@@ -460,7 +480,7 @@
         <div class="app">
           <div class="icon img"><img src="img/apps/jarl.png" alt="Jarl app icon" width="64" height="64"></div>
           <h4>Jarl: Strength after 50</h4>
-          <div class="sub" data-i18n="jarl.sub">iOS · In App Store review</div>
+          <div class="sub" data-i18n="jarl.sub">iOS · Launching on the App Store</div>
           <p data-i18n="jarl.p">A calm, no-nonsense strength programme for men over 50 — full-body trainings that build and keep muscle, with plain explanations and recovery that respects your age.</p>
           <ul class="feats">
             <li data-i18n="jarl.f1">Full-body trainings of 20–60 minutes, 2–6 days a week</li>
@@ -468,7 +488,7 @@
             <li data-i18n="jarl.f3">Apple Health: heart rate, resting pulse, HRV and VO₂ max, plus live pulse from a watch or chest strap</li>
             <li data-i18n="feat.ai">On-device AI coach; no accounts, ads or trackers — data stays on the iPhone</li>
           </ul>
-          <div class="chips"><span class="chip">iOS</span><span class="chip">Apple Health</span><span class="chip" data-i18n="chip.sub">Subscription</span><span class="chip review" data-i18n="chip.review">In App Store review</span></div>
+          <div class="chips"><span class="chip">iOS</span><span class="chip">Apple Health</span><span class="chip" data-i18n="chip.sub">Subscription</span><span class="chip launch" data-i18n="chip.launch">Launching on the App Store</span></div>
           <div class="app-links">
             <a href="https://vidarmar.github.io/garpur-jarl/" target="_blank" rel="noopener" data-i18n="jarl.about">About Jarl</a>
             <a href="https://vidarmar.github.io/garpur-jarl/support.html" target="_blank" rel="noopener" data-i18n="link.support">Support</a>
@@ -487,7 +507,7 @@
             <li data-i18n="vh.f3">Apple Health: heart rate, HRV, VO₂ max and sleep, plus live pulse from a watch or chest strap</li>
             <li data-i18n="feat.ai">On-device AI coach; no accounts, ads or trackers — data stays on the iPhone</li>
           </ul>
-          <div class="chips"><span class="chip">iOS</span><span class="chip">Apple Health</span><span class="chip" data-i18n="chip.sub">Subscription</span><span class="chip review" data-i18n="chip.review">In App Store review</span></div>
+          <div class="chips"><span class="chip">iOS</span><span class="chip">Apple Health</span><span class="chip" data-i18n="chip.sub">Subscription</span><span class="chip launch" data-i18n="chip.launch">Launching on the App Store</span></div>
           <div class="app-links">
             <a href="https://vidarmar.github.io/vitalher/" target="_blank" rel="noopener" data-i18n="vh.about">About VitalHer</a>
             <a href="https://vidarmar.github.io/vitalher/support.html" target="_blank" rel="noopener" data-i18n="link.support">Support</a>
@@ -512,6 +532,23 @@
             <a href="https://spanish-pdf-translator-vmbokey1-jd83vw5ia.vercel.app/" target="_blank" rel="noopener" data-i18n="pdf.open">Open app</a>
           </div>
         </div>
+        <div class="app">
+          <div class="icon" style="background:#12301f;color:#6fcf97">F</div>
+          <h4 data-i18n="fw.h4">Flyware website</h4>
+          <div class="sub" data-i18n="fw.sub">WordPress · Maintained</div>
+          <p data-i18n="fw.p">Ongoing maintenance of the website for Flyware, a weight and balance software company: product pages, content and updates in WordPress.</p>
+          <div class="chips"><span class="chip">WordPress</span><span class="chip" data-i18n="chip.web">Web</span><span class="chip" data-i18n="chip.maint">Maintained</span></div>
+          <div class="app-links">
+            <a href="https://flyware.net/" target="_blank" rel="noopener" data-i18n="link.visit">Visit site</a>
+          </div>
+        </div>
+        <div class="app">
+          <div class="icon img"><img src="img/marisson-symbol-gold.png" alt="" style="object-fit:contain;padding:10px;background:#000"></div>
+          <h4>marisson.no</h4>
+          <div class="sub" data-i18n="ms.sub">Static site · Designed &amp; built</div>
+          <p data-i18n="ms.p">This site: designed and built from scratch as a fast static site on GitHub Pages, in three languages, with the CG envelope chart drawn in code.</p>
+          <div class="chips"><span class="chip">HTML · CSS</span><span class="chip">GitHub Pages</span><span class="chip">EN · NO · IS</span></div>
+        </div>
       </div>
     </div>
   </section>
@@ -530,7 +567,7 @@
           <div class="fact"><dt data-i18n="ab.d1">Company</dt><dd data-i18n="ab.v1">Marisson AS · newly established</dd></div>
           <div class="fact"><dt data-i18n="ab.d2">Based in</dt><dd data-i18n="ab.v2">Kristiansand, Norway</dd></div>
           <div class="fact"><dt data-i18n="ab.d3">Languages</dt><dd data-i18n="ab.v3">English · Norwegian · Icelandic</dd></div>
-          <div class="fact"><dt data-i18n="ab.d4">Specialisms</dt><dd data-i18n="ab.v4">DCS · Weight &amp; balance · Load sheets · EFB · UAT · iOS apps</dd></div>
+          <div class="fact"><dt data-i18n="ab.d4">Specialisms</dt><dd data-i18n="ab.v4">DCS · Weight &amp; balance · Load sheets · EFB · UAT · iOS apps · Web</dd></div>
           <div class="fact"><dt data-i18n="ab.d5">Engagements</dt><dd data-i18n="ab.v5">Project-based or ongoing advisory, on-site or remote</dd></div>
         </dl>
       </div>
@@ -592,13 +629,13 @@
       "tb.avail":"Nytt selskap, ti års erfaring. Ledig for nye oppdrag",
       "tb.loc":"Kristiansand · Norge",
       "nav.services":"Tjenester","nav.approach":"Arbeidsmetode","nav.apps":"Apper","nav.about":"Om oss","nav.cta":"Ta kontakt →",
-      "hero.eyebrow":"Vekt og balanse · iOS-apper",
+      "hero.eyebrow":"Vekt og balanse · iOS-apper · Web",
       "hero.h1":"Luftfartsrådgivning og <em>hverdagsapper.</em>",
       "hero.lead":"Riktige tall før dørene lukkes: uavhengig rådgivning for flyselskaper, handlingselskaper og lufthavner innen vekt og balanse, load sheets og integrasjon mot avgangskontrollsystemer. Den samme omhuen legger vi i våre iOS-apper for trening og hverdagsliv.",
       "hero.cta1":"Snakk om et prosjekt →","hero.cta2":"Se tjenester",
       "hero.m1b":"~10 år","hero.m1":"leveranser innen luftfarts-IT","hero.m2":"kjerneområder","hero.m4":"trenings- og livsstilsapper","hero.m3":"arbeidsspråk",
       "svc.eyebrow":"Tjenester",
-      "svc.h2":"To fagområder, én standard: presist, testet, dokumentert.",
+      "svc.h2":"Tre fagområder, én standard: presist, testet, dokumentert.",
       "svc.p":"Enten det er en load sheet på vei til cockpit eller en treningsapp på noens telefon, er arbeidet laget for å kunne etterprøves – ikke bare leveres.",
       "p1.eyebrow":"Rådgivning innen vekt og balanse",
       "p1.h3":"Lastkontroll som tåler revisjon.",
@@ -617,17 +654,25 @@
       "p2.li3":"Integrasjon med Apple Health, fremdriftssporing og abonnement",
       "p2.li4":"Tydelig, tilgjengelig design for bestemte målgrupper",
       "p2.li5":"Raske klikkbare prototyper for å teste ideer tidlig",
+      "p3.eyebrow":"Webdesign og WordPress","p3.h3":"Nettsider som holdes oppdatert.",
+      "p3.p":"Design, utvikling og løpende vedlikehold av bedriftsnettsider, blant annet vedlikehold av Flywares nettside i WordPress.",
+      "p3.li1":"WordPress-vedlikehold: innhold, sider og produktoppdateringer","p3.li2":"Raske, lette nettsider på GitHub Pages, som denne",
+      "p3.li3":"Oppsett av domener, DNS og hosting","p3.li4":"Flerspråklige nettsider (engelsk, norsk, islandsk)","p3.li5":"Produkt-, support- og personvernsider for apper",
+      "fw.h4":"Flywares nettside","fw.sub":"WordPress · Vedlikeholdes",
+      "fw.p":"Løpende vedlikehold av nettsiden til Flyware, et programvareselskap innen vekt og balanse: produktsider, innhold og oppdateringer i WordPress.",
+      "ms.sub":"Statisk nettside · Designet og bygget",
+      "ms.p":"Denne nettsiden: designet og bygget fra bunnen av som en rask statisk side på GitHub Pages, på tre språk, med CG-diagrammet tegnet i kode.",
       "ap.eyebrow":"Arbeidsmetode","ap.h2":"Fra kartlegging til godkjenning.",
       "ap.s1n":"01 / KARTLEGG","ap.s1h":"Forstå driften","ap.s1p":"Flåte, stasjoner, systemer og regelverk kartlegges før noe konfigureres eller bygges.",
       "ap.s2n":"02 / SPESIFISER","ap.s2h":"Skriv det ned","ap.s2p":"Tydelige krav og datadefinisjoner som både kunde og leverandør kan signere på.",
       "ap.s3n":"03 / BYGG OG TEST","ap.s3h":"Verifiser hvert tall","ap.s3p":"Beregninger kontrolleres mot referansedata; strukturert UAT med sporbare resultater.",
       "ap.s4n":"04 / OVERLEVER","ap.s4h":"Lær opp og dokumenter","ap.s4p":"Brukere læres opp, dokumentasjon leveres, og støtte gjennom oppstart.",
-      "apps.eyebrow":"Apper","apps.h2":"Utvalgte apper og løsninger.",
-      "apps.p":"Eksempler på trenings-, livsstils- og nytteapper designet og utviklet internt.",
+      "apps.eyebrow":"Apper og web","apps.h2":"Utvalgt arbeid.",
+      "apps.p":"Trenings-, livsstils- og nytteapper utviklet internt, pluss nettsider vi har designet og vedlikeholder.",
       "lumi.sub":"iOS · Under testing",
       "lumi.p":"Lys og rytme for den nordiske mørketiden. Lumi viser solbanen og dagslyset der du er – også i polarnatten – finner det beste tidspunktet for en tur ute, og holder dagene stabile med milde påminnelser, søvndagbok, timer for lysterapilampe og en rask sjekk av humør og energi.",
       "lumi.about":"Om Lumi",
-      "jarl.sub":"iOS · Under vurdering i App Store",
+      "jarl.sub":"iOS · Lanseres på App Store",
       "jarl.p":"Et rolig og nøkternt styrkeprogram for menn over 50 – helkroppsøkter som bygger og bevarer muskler, med enkle forklaringer og restitusjon som tar hensyn til alderen.",
       "jarl.f1":"Helkroppsøkter på 20–60 minutter, 2–6 dager i uken",
       "jarl.f2":"Videodemo av hver øvelse, med skånsomme alternativer for knær, skuldre og korsrygg",
@@ -640,7 +685,7 @@
       "vh.f2":"Symptomdagbok med trender over 4, 8 og 12 uker og en PDF-oppsummering du kan dele med legen",
       "vh.f3":"Apple Health: puls, HRV, VO₂ maks og søvn, pluss sanntidspuls fra klokke eller pulsbelte",
       "vh.about":"Om VitalHer",
-      "chip.testing":"Under testing","chip.sub":"Abonnement","chip.review":"Under vurdering i App Store","chip.web":"Web",
+      "chip.testing":"Under testing","chip.sub":"Abonnement","chip.launch":"Lanseres på App Store","chip.maint":"Vedlikeholdes","link.visit":"Besøk nettsiden","chip.web":"Web",
       "chip.elearn":"E-læring","chip.dev":"Under utvikling","chip.transl":"Oversettelse","chip.deliv":"Levert",
       "link.support":"Brukerstøtte","link.privacy":"Personvern","link.terms":"Bruksvilkår",
       "tr.h4":"Nettbasert opplæring i lastkontroll","tr.sub":"Web · Under utvikling",
@@ -654,7 +699,7 @@
       "ab.d1":"Selskap","ab.v1":"Marisson AS · nyetablert",
       "ab.d2":"Sted","ab.v2":"Kristiansand, Norge",
       "ab.d3":"Språk","ab.v3":"Engelsk · norsk · islandsk",
-      "ab.d4":"Fagområder","ab.v4":"DCS · Vekt og balanse · Load sheets · EFB · UAT · iOS-apper",
+      "ab.d4":"Fagområder","ab.v4":"DCS · Vekt og balanse · Load sheets · EFB · UAT · iOS-apper · Web",
       "ab.d5":"Oppdrag","ab.v5":"Prosjektbasert eller løpende rådgivning, på stedet eller fjernt",
       "ct.eyebrow":"Kontakt",
       "ct.h2":"Har du en utfordring innen lastkontroll eller en appidé?",
@@ -667,13 +712,13 @@
       "tb.avail":"Nýtt fyrirtæki, áratugs reynsla. Tek að mér ný verkefni",
       "tb.loc":"Kristiansand · Noregur",
       "nav.services":"Þjónusta","nav.approach":"Vinnulag","nav.apps":"Öpp","nav.about":"Um okkur","nav.cta":"Hafðu samband →",
-      "hero.eyebrow":"Þyngd og jafnvægi · iOS-öpp",
+      "hero.eyebrow":"Þyngd og jafnvægi · iOS-öpp · Vefur",
       "hero.h1":"Flugráðgjöf og <em>öpp fyrir daglegt líf.</em>",
       "hero.lead":"Réttar tölur áður en dyrunum er lokað: óháð ráðgjöf fyrir flugfélög, afgreiðsluaðila og flugvelli um þyngd og jafnvægi, hleðsluskrár og samþættingu við brottfararkerfi. Sama vandvirkni fer í iOS-öppin okkar fyrir þjálfun og daglegt líf.",
       "hero.cta1":"Ræðum verkefnið →","hero.cta2":"Skoða þjónustu",
       "hero.m1b":"~10 ár","hero.m1":"í upplýsingatækni í flugi","hero.m2":"sérsvið","hero.m4":"æfinga- og lífsstílsöpp","hero.m3":"vinnutungumál",
       "svc.eyebrow":"Þjónusta",
-      "svc.h2":"Tvö svið, einn staðall: nákvæmt, prófað, skjalfest.",
+      "svc.h2":"Þrjú svið, einn staðall: nákvæmt, prófað, skjalfest.",
       "svc.p":"Hvort sem um er að ræða hleðsluskrá á leið í flugstjórnarklefann eða æfingaapp í síma, er verkið unnið þannig að hægt sé að sannreyna það – ekki bara afhenda það.",
       "p1.eyebrow":"Ráðgjöf um þyngd og jafnvægi",
       "p1.h3":"Hleðslustjórnun sem stenst úttekt.",
@@ -692,17 +737,25 @@
       "p2.li3":"Samþætting við Apple Health, framvindumælingar og áskriftir",
       "p2.li4":"Skýr og aðgengileg hönnun fyrir tiltekna markhópa",
       "p2.li5":"Fljótlegar smellanlegar frumgerðir til að prófa hugmyndir snemma",
+      "p3.eyebrow":"Vefhönnun og WordPress","p3.h3":"Vefsíður sem haldast uppfærðar.",
+      "p3.p":"Hönnun, smíði og viðvarandi viðhald fyrirtækjavefja, meðal annars viðhald á vef Flyware í WordPress.",
+      "p3.li1":"Viðhald í WordPress: efni, síður og vöruuppfærslur","p3.li2":"Hraðir og léttir vefir á GitHub Pages, eins og þessi",
+      "p3.li3":"Uppsetning léna, DNS og hýsingar","p3.li4":"Fjöltyngdir vefir (enska, norska, íslenska)","p3.li5":"Vöru-, aðstoðar- og persónuverndarsíður fyrir öpp",
+      "fw.h4":"Vefur Flyware","fw.sub":"WordPress · Í viðhaldi",
+      "fw.p":"Viðvarandi viðhald á vef Flyware, hugbúnaðarfyrirtækis á sviði þyngdar og jafnvægis: vörusíður, efni og uppfærslur í WordPress.",
+      "ms.sub":"Kyrrstæður vefur · Hannaður og smíðaður",
+      "ms.p":"Þessi vefur: hannaður og smíðaður frá grunni sem hraður kyrrstæður vefur á GitHub Pages, á þremur tungumálum, með CG-línuritið teiknað í kóða.",
       "ap.eyebrow":"Vinnulag","ap.h2":"Frá greiningu til samþykktar.",
       "ap.s1n":"01 / GREINA","ap.s1h":"Skilja reksturinn","ap.s1p":"Floti, stöðvar, kerfi og regluumhverfi kortlögð áður en nokkuð er stillt eða smíðað.",
       "ap.s2n":"02 / SKILGREINA","ap.s2h":"Skrá það niður","ap.s2p":"Skýrar kröfur og gagnaskilgreiningar sem bæði viðskiptavinur og birgir geta skrifað undir.",
       "ap.s3n":"03 / SMÍÐA OG PRÓFA","ap.s3h":"Sannreyna hverja tölu","ap.s3p":"Útreikningar bornir saman við viðmiðunargögn; skipulögð UAT með rekjanlegum niðurstöðum.",
       "ap.s4n":"04 / AFHENDA","ap.s4h":"Þjálfa og skjalfesta","ap.s4p":"Notendur þjálfaðir, skjölun afhent og stuðningur fram yfir gangsetningu.",
-      "apps.eyebrow":"Öpp","apps.h2":"Valin öpp og lausnir.",
-      "apps.p":"Dæmi um æfinga-, lífsstíls- og nytjaöpp sem eru hönnuð og smíðuð innanhúss.",
+      "apps.eyebrow":"Öpp og vefir","apps.h2":"Valin verk.",
+      "apps.p":"Æfinga-, lífsstíls- og nytjaöpp smíðuð innanhúss, auk vefja sem við höfum hannað og viðhöldum.",
       "lumi.sub":"iOS · Í prófun",
       "lumi.p":"Birta og taktur í norræna skammdeginu. Lumi sýnir sólarganginn og dagsbirtuna þar sem þú ert – líka í heimskautanóttinni – finnur besta tímann fyrir göngutúr og heldur dögunum stöðugum með mildum áminningum, svefndagbók, tímastilli fyrir dagsbirtulampa og stuttu mati á skapi og orku.",
       "lumi.about":"Um Lumi",
-      "jarl.sub":"iOS · Í yfirferð hjá App Store",
+      "jarl.sub":"iOS · Kemur út á App Store",
       "jarl.p":"Rólegt og hreinskiptið styrktarprógramm fyrir karla yfir fimmtugt – heildaræfingar sem byggja upp og viðhalda vöðvum, með einföldum útskýringum og endurheimt sem tekur mið af aldri.",
       "jarl.f1":"Heildaræfingar í 20–60 mínútur, 2–6 daga í viku",
       "jarl.f2":"Hreyfimyndir af hverri æfingu, með liðvænum valkostum fyrir hné, axlir og mjóbak",
@@ -715,7 +768,7 @@
       "vh.f2":"Einkennadagbók með þróun yfir 4, 8 og 12 vikur og PDF-samantekt til að deila með lækninum",
       "vh.f3":"Apple Health: hjartsláttur, HRV, VO₂ max og svefn, auk púls í rauntíma frá úri eða púlsbelti",
       "vh.about":"Um VitalHer",
-      "chip.testing":"Í prófun","chip.sub":"Áskrift","chip.review":"Í yfirferð hjá App Store","chip.web":"Vefur",
+      "chip.testing":"Í prófun","chip.sub":"Áskrift","chip.launch":"Kemur út á App Store","chip.maint":"Í viðhaldi","link.visit":"Skoða vefinn","chip.web":"Vefur",
       "chip.elearn":"Rafrænt nám","chip.dev":"Í þróun","chip.transl":"Þýðing","chip.deliv":"Afhent",
       "link.support":"Aðstoð","link.privacy":"Persónuvernd","link.terms":"Notkunarskilmálar",
       "tr.h4":"Netnámskeið í hleðslustjórnun","tr.sub":"Vefur · Í þróun",
@@ -729,7 +782,7 @@
       "ab.d1":"Fyrirtæki","ab.v1":"Marisson AS · nýstofnað",
       "ab.d2":"Aðsetur","ab.v2":"Kristiansand, Noregi",
       "ab.d3":"Tungumál","ab.v3":"Enska · norska · íslenska",
-      "ab.d4":"Sérsvið","ab.v4":"DCS · Þyngd og jafnvægi · Hleðsluskrár · EFB · UAT · iOS-öpp",
+      "ab.d4":"Sérsvið","ab.v4":"DCS · Þyngd og jafnvægi · Hleðsluskrár · EFB · UAT · iOS-öpp · Vefur",
       "ab.d5":"Verkefni","ab.v5":"Verkefnabundin eða viðvarandi ráðgjöf, á staðnum eða í fjarvinnu",
       "ct.eyebrow":"Samband",
       "ct.h2":"Ertu með verkefni í hleðslustjórnun eða hugmynd að appi?",
