@@ -144,6 +144,11 @@
   .app .chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:18px}
   .app.wide{grid-column:1/-1}
   .app.wide p{max-width:760px}
+  .app .store{display:inline-flex;align-items:center;gap:10px;align-self:flex-start;margin-top:18px;background:var(--text);color:var(--bg);border-radius:12px;padding:9px 18px 9px 14px;min-height:48px;text-decoration:none;transition:transform .15s,box-shadow .15s}
+  .app .store:hover{transform:translateY(-1px);box-shadow:0 6px 18px rgba(0,0,0,.35)}
+  .app .store svg{width:22px;height:22px;flex:none}
+  .app .store small{display:block;font-size:11px;line-height:1.1;opacity:.8}
+  .app .store strong{display:block;font-size:16px;line-height:1.15;font-weight:600}
   .app-links{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:18px;padding-top:16px;border-top:1px solid var(--line-soft);font-family:var(--mono);font-size:12.5px}
   .app-links a{color:var(--accent);display:inline-flex;align-items:center;gap:6px}
   .app-links a::after{content:"↗";font-size:11px;opacity:.7}
@@ -481,7 +486,7 @@
         <div class="app">
           <div class="icon img"><img src="img/apps/jarl.png" alt="Jarl app icon" width="64" height="64"></div>
           <h4>Jarl: Strength after 50</h4>
-          <div class="sub" data-i18n="jarl.sub">iOS · Launching on the App Store</div>
+          <div class="sub" data-i18n="jarl.sub">iOS · iPhone and iPad</div>
           <p data-i18n="jarl.p">A calm, no-nonsense strength programme for men over 50 — full-body trainings that build and keep muscle, with plain explanations and recovery that respects your age.</p>
           <ul class="feats">
             <li data-i18n="jarl.f1">Full-body trainings of 20–60 minutes, 2–6 days a week</li>
@@ -489,7 +494,11 @@
             <li data-i18n="jarl.f3">Apple Health: heart rate, resting pulse, HRV and VO₂ max, plus live pulse from a watch or chest strap</li>
             <li data-i18n="feat.ai">On-device AI coach; no accounts, ads or trackers — data stays on the iPhone</li>
           </ul>
-          <div class="chips"><span class="chip">iOS</span><span class="chip">Apple Health</span><span class="chip" data-i18n="chip.sub">Subscription</span><span class="chip launch" data-i18n="chip.launch">Launching on the App Store</span></div>
+          <div class="chips"><span class="chip">iOS</span><span class="chip">Apple Health</span><span class="chip" data-i18n="chip.sub">Subscription</span><span class="chip launch" data-i18n="chip.live">Available on the App Store</span></div>
+          <a class="store" href="https://apps.apple.com/app/id6819707620" target="_blank" rel="noopener" aria-label="Download on the App Store">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20Zm0 4.5a1 1 0 0 1 1 1v6.09l2.3-2.3a1 1 0 1 1 1.4 1.42l-4 4a1 1 0 0 1-1.4 0l-4-4a1 1 0 1 1 1.4-1.42l2.3 2.3V7.5a1 1 0 0 1 1-1Z"/></svg>
+            <span><small data-i18n="store.dl">Download on the</small><strong>App Store</strong></span>
+          </a>
           <div class="app-links">
             <a href="https://vidarmar.github.io/garpur-jarl/" target="_blank" rel="noopener" data-i18n="jarl.about">About Jarl</a>
             <a href="https://vidarmar.github.io/garpur-jarl/support.html" target="_blank" rel="noopener" data-i18n="link.support">Support</a>
@@ -508,7 +517,11 @@
             <li data-i18n="vh.f3">Apple Health: heart rate, HRV, VO₂ max and sleep, plus live pulse from a watch or chest strap</li>
             <li data-i18n="feat.ai">On-device AI coach; no accounts, ads or trackers — data stays on the iPhone</li>
           </ul>
-          <div class="chips"><span class="chip">iOS</span><span class="chip">Apple Health</span><span class="chip" data-i18n="chip.sub">Subscription</span><span class="chip launch" data-i18n="chip.launch">Launching on the App Store</span></div>
+          <div class="chips"><span class="chip">iOS</span><span class="chip">Apple Health</span><span class="chip" data-i18n="chip.sub">Subscription</span><span class="chip launch" data-i18n="chip.live">Available on the App Store</span></div>
+          <a class="store" href="https://apps.apple.com/app/id6827996720" target="_blank" rel="noopener" aria-label="Download on the App Store">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20Zm0 4.5a1 1 0 0 1 1 1v6.09l2.3-2.3a1 1 0 1 1 1.4 1.42l-4 4a1 1 0 0 1-1.4 0l-4-4a1 1 0 1 1 1.4-1.42l2.3 2.3V7.5a1 1 0 0 1 1-1Z"/></svg>
+            <span><small data-i18n="store.dl">Download on the</small><strong>App Store</strong></span>
+          </a>
           <div class="app-links">
             <a href="https://vidarmar.github.io/vitalher/" target="_blank" rel="noopener" data-i18n="vh.about">About VitalHer</a>
             <a href="https://vidarmar.github.io/vitalher/support.html" target="_blank" rel="noopener" data-i18n="link.support">Support</a>
@@ -674,7 +687,7 @@
       "lumi.sub":"iOS · Under testing",
       "lumi.p":"Lys og rytme for den nordiske mørketiden. Lumi viser solbanen og dagslyset der du er – også i polarnatten – finner det beste tidspunktet for en tur ute, og holder dagene stabile med milde påminnelser, søvndagbok, timer for lysterapilampe og en rask sjekk av humør og energi.",
       "lumi.about":"Om Lumi",
-      "jarl.sub":"iOS · Lanseres på App Store",
+      "jarl.sub":"iOS · iPhone og iPad",
       "jarl.p":"Et rolig og nøkternt styrkeprogram for menn over 50 – helkroppsøkter som bygger og bevarer muskler, med enkle forklaringer og restitusjon som tar hensyn til alderen.",
       "jarl.f1":"Helkroppsøkter på 20–60 minutter, 2–6 dager i uken",
       "jarl.f2":"Videodemo av hver øvelse, med skånsomme alternativer for knær, skuldre og korsrygg",
@@ -687,7 +700,7 @@
       "vh.f2":"Symptomdagbok med trender over 4, 8 og 12 uker og en PDF-oppsummering du kan dele med legen",
       "vh.f3":"Apple Health: puls, HRV, VO₂ maks og søvn, pluss sanntidspuls fra klokke eller pulsbelte",
       "vh.about":"Om VitalHer",
-      "chip.testing":"Under testing","chip.sub":"Abonnement","chip.launch":"Lanseres på App Store","chip.maint":"Vedlikeholdes","link.visit":"Eksempel: Flywares nettside","chip.web":"Web",
+      "chip.testing":"Under testing","chip.sub":"Abonnement","chip.launch":"Lanseres på App Store","chip.live":"Tilgjengelig på App Store","store.dl":"Last ned fra","chip.maint":"Vedlikeholdes","link.visit":"Eksempel: Flywares nettside","chip.web":"Web",
       "chip.elearn":"E-læring","chip.dev":"Under utvikling","chip.transl":"Oversettelse","chip.deliv":"Levert",
       "link.support":"Brukerstøtte","link.privacy":"Personvern","link.terms":"Bruksvilkår",
       "tr.h4":"Nettbasert opplæring i lastkontroll","tr.sub":"Web · Under utvikling",
@@ -758,7 +771,7 @@
       "lumi.sub":"iOS · Í prófun",
       "lumi.p":"Birta og taktur í norræna skammdeginu. Lumi sýnir sólarganginn og dagsbirtuna þar sem þú ert – líka í heimskautanóttinni – finnur besta tímann fyrir göngutúr og heldur dögunum stöðugum með mildum áminningum, svefndagbók, tímastilli fyrir dagsbirtulampa og stuttu mati á skapi og orku.",
       "lumi.about":"Um Lumi",
-      "jarl.sub":"iOS · Kemur út á App Store",
+      "jarl.sub":"iOS · iPhone og iPad",
       "jarl.p":"Rólegt og hreinskiptið styrktarprógramm fyrir karla yfir fimmtugt – heildaræfingar sem byggja upp og viðhalda vöðvum, með einföldum útskýringum og endurheimt sem tekur mið af aldri.",
       "jarl.f1":"Heildaræfingar í 20–60 mínútur, 2–6 daga í viku",
       "jarl.f2":"Hreyfimyndir af hverri æfingu, með liðvænum valkostum fyrir hné, axlir og mjóbak",
@@ -771,7 +784,7 @@
       "vh.f2":"Einkennadagbók með þróun yfir 4, 8 og 12 vikur og PDF-samantekt til að deila með lækninum",
       "vh.f3":"Apple Health: hjartsláttur, HRV, VO₂ max og svefn, auk púls í rauntíma frá úri eða púlsbelti",
       "vh.about":"Um VitalHer",
-      "chip.testing":"Í prófun","chip.sub":"Áskrift","chip.launch":"Kemur út á App Store","chip.maint":"Í viðhaldi","link.visit":"Dæmi: vefur Flyware","chip.web":"Vefur",
+      "chip.testing":"Í prófun","chip.sub":"Áskrift","chip.launch":"Kemur út á App Store","chip.live":"Fáanlegt á App Store","store.dl":"Sæktu á","chip.maint":"Í viðhaldi","link.visit":"Dæmi: vefur Flyware","chip.web":"Vefur",
       "chip.elearn":"Rafrænt nám","chip.dev":"Í þróun","chip.transl":"Þýðing","chip.deliv":"Afhent",
       "link.support":"Aðstoð","link.privacy":"Persónuvernd","link.terms":"Notkunarskilmálar",
       "tr.h4":"Netnámskeið í hleðslustjórnun","tr.sub":"Vefur · Í þróun",
